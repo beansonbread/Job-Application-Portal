@@ -1,5 +1,5 @@
 // Change DEMO_MODE to false once Ashley's Spring Boot endpoints are ready.
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 const API_BASE = '/api';
 const statuses = ['Applied', 'Interview', 'Rejected', 'Hired'];
 const sampleJobs = [
