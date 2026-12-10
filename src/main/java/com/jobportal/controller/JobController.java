@@ -2,6 +2,7 @@ package com.jobportal.controller;
 
 import com.jobportal.entity.Job;
 import com.jobportal.repository.JobRepository;
+import com.jobportal.repository.ApplicationRepository;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
@@ -19,9 +20,13 @@ import java.util.List;
 public class JobController {
 
     private final JobRepository jobRepository;
+    private final ApplicationRepository applicationRepository;
 
-    public JobController(JobRepository jobRepository) {
+    public JobController(
+            JobRepository jobRepository,
+            ApplicationRepository applicationRepository) {
         this.jobRepository = jobRepository;
+        this.applicationRepository = applicationRepository;
     }
 
     @GetMapping
@@ -33,9 +38,9 @@ public class JobController {
         }
 
         return jobRepository
-            .findByTitleContainingIgnoreCaseOrLocationContainingIgnoreCaseOrCategoryContainingIgnoreCase(
-                search, search, search
-            );
+                .findByTitleContainingIgnoreCaseOrLocationContainingIgnoreCaseOrCategoryContainingIgnoreCase(
+                        search, search, search
+                );
     }
 
     @PostMapping
@@ -50,9 +55,9 @@ public class JobController {
             @RequestBody Job updatedJob) {
 
         Job job = jobRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Job not found"
-            ));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Job not found"
+                ));
 
         job.setTitle(updatedJob.getTitle());
         job.setCompany(updatedJob.getCompany());
@@ -69,7 +74,14 @@ public class JobController {
 
         if (!jobRepository.existsById(id)) {
             throw new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Job not found"
+                    HttpStatus.NOT_FOUND, "Job not found"
+            );
+        }
+
+        if (applicationRepository.existsByJob_Id(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot delete a job with existing applications"
             );
         }
 
