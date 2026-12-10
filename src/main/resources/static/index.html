@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <a class="logo" href="#jobs">Job<span>Portal</span></a>
+        <nav aria-label="Main navigation">
+            <button data-page="jobs" class="active">Find Jobs</button>
+            <button data-page="applications">Applications</button>
+            <button data-page="company">Post a Job</button>
+            <button data-page="admin">Admin</button>
+        </nav>
+    </div>
+</header>
+<main>
+    <p class="mode" id="mode"></p>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="jobs" class="page">
+        <div class="hero">
+            <p class="eyebrow">JOB APPLICATION PORTAL</p>
+            <h1>Find your next opportunity.</h1>
+            <p>Explore job openings and apply for a position that matches your interests.</p>
+            <form id="search-form" class="search-bar">
+                <label>Job title<input id="search-title" placeholder="e.g. Developer"></label>
+                <label>Location<input id="search-location" placeholder="e.g. Toronto"></label>
+                <label>Category<select id="search-category"><option value="">All categories</option><option>Technology</option><option>Retail</option><option>Business</option><option>Healthcare</option><option>Other</option></select></label>
+                <button type="submit" class="primary">Search jobs</button>
+            </form>
+        </div>
+        <div class="section-heading"><div><h2>Available jobs</h2><p id="job-count"></p></div><button id="clear-search" class="secondary">Clear filters</button></div>
+        <div id="job-list" class="job-grid"></div>
+    </section>
+    <section id="applications" class="page" hidden>
+        <div class="section-heading"><div><h1>Applications</h1><p>View the status of submitted job applications.</p></div></div>
+        <div class="panel"><label for="application-email">Filter by applicant email</label><input id="application-email" type="email" placeholder="Enter your email"><p class="hint">Demo view only: this is a filter, not a secure login.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Job title</th><th>Applicant</th><th>Résumé</th><th>Status</th></tr></thead><tbody id="application-list"></tbody></table></div>
+    </section>
+    <section id="company" class="page" hidden>
+        <div class="section-heading"><div><h1>Post a job</h1><p>Companies can add new job openings to the portal.</p></div></div>
+        <form id="job-form" class="panel form-panel">
+            <div class="form-grid">
+                <label>Job title<input name="title" required maxlength="120" placeholder="e.g. Junior Developer"></label>
+                <label>Company name<input name="company" required maxlength="120" placeholder="e.g. North Tech"></label>
+                <label>Location<input name="location" required maxlength="120" placeholder="e.g. Toronto, ON"></label>
+                <label>Category<select name="category" required><option value="">Select a category</option><option>Technology</option><option>Retail</option><option>Business</option><option>Healthcare</option><option>Other</option></select></label>
+                <label>Job type<select name="type" required><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option></select></label>
+            </div>
+            <label>Job description<textarea name="description" required maxlength="3000" rows="5" placeholder="Describe the role and its responsibilities."></textarea></label>
+            <button type="submit" class="primary">Publish job</button>
+        </form>
+    </section>
+    <section id="admin" class="page" hidden>
+        <div class="section-heading"><div><h1>Admin dashboard</h1><p>Manage job listings and update application statuses.</p></div></div>
+        <div class="stats"><div class="panel"><span>Job listings</span><strong id="stat-jobs">0</strong></div><div class="panel"><span>Applications</span><strong id="stat-applications">0</strong></div><div class="panel"><span>Hired</span><strong id="stat-hired">0</strong></div></div>
+        <h2>Manage job listings</h2>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Company</th><th>Location</th><th>Actions</th></tr></thead><tbody id="admin-jobs"></tbody></table></div>
+        <h2>Manage applications</h2>
+        <div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Job</th><th>Résumé</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-applications"></tbody></table></div>
+    </section>
+</main>
+<dialog id="apply-dialog">
+    <div class="dialog-heading"><h2>Apply for a job</h2><button type="button" class="close" data-close="apply-dialog" aria-label="Close">×</button></div>
+    <p id="apply-job-title"></p>
+    <form id="apply-form">
+        <input type="hidden" name="jobId">
+        <label>Full name<input name="applicantName" required maxlength="120" autocomplete="name"></label>
+        <label>Email address<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Upload résumé<input name="resume" type="file" accept=".pdf,.doc,.docx" required></label>
+        <p class="hint">PDF, DOC or DOCX, maximum 5 MB. Use fictional information in demo mode.</p>
+        <button type="submit" class="primary">Submit application</button>
+    </form>
+</dialog>
+<dialog id="edit-dialog">
+    <div class="dialog-heading"><h2>Edit job listing</h2><button type="button" class="close" data-close="edit-dialog" aria-label="Close">×</button></div>
+    <form id="edit-form">
+        <input type="hidden" name="id">
+        <label>Job title<input name="title" required maxlength="120"></label>
+        <label>Company name<input name="company" required maxlength="120"></label>
+        <label>Location<input name="location" required maxlength="120"></label>
+        <label>Category<select name="category" required><option>Technology</option><option>Retail</option><option>Business</option><option>Healthcare</option><option>Other</option></select></label>
+        <label>Job type<select name="type" required><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option></select></label>
+        <label>Description<textarea name="description" required maxlength="3000" rows="3"></textarea></label>
+        <button type="submit" class="primary">Save changes</button>
+    </form>
+</dialog>
+<footer>Job Application Portal | Group 6 – Spring Boot &amp; MySQL Project</footer>
+</body>
+</html>
