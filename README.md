@@ -6,19 +6,19 @@
 - MySQL 8 or later
 - No separate Maven installation is required because the project includes the Maven wrapper
 
-## Set up MySQL
+## Create the database
 
-Start MySQL, then connect with your MySQL administrator account and run:
-
-```sql
-CREATE DATABASE jobportal;
-
-CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'StrongPassword123!';
-GRANT ALL PRIVILEGES ON jobportal.* TO 'appuser'@'localhost';
-FLUSH PRIVILEGES;
+Start MySQL, then run the scripts in the `database/` folder from the project root:
+ 
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/sample-data.sql   # optional: demo jobs and applications (run once)
 ```
-
-The credentials above match `src/main/resources/application.properties`. If you use different credentials or database settings, update that file or provide corresponding Spring environment variables before starting the app.
+ 
+- `schema.sql` creates the `jobportal` database, the `appuser` account and the `jobs` and `applications` tables.
+- `sample-data.sql` adds 5 sample jobs and 3 sample applications for demos.
+ 
+The credentials match `src/main/resources/application.properties`. Hibernate also creates any missing tables automatically when the app starts.
 
 ## Run the application
 
@@ -73,3 +73,32 @@ Resume uploads are saved in the `uploads/` directory. PDF, DOC, and DOCX files a
 | GET | `/api/applications` | List applications |
 | POST | `/api/applications` | Submit an application as multipart form data |
 | PATCH | `/api/applications/{id}/status` | Update an application status |
+
+## Team contributions
+ 
+| Team member | What they worked on |
+|---|---|
+| Ashley | Backend: Spring Boot API, MySQL database |
+| Angel | Frontend: web pages, styling and user interface |
+
+## Screenshots
+ 
+**Find Jobs**
+ 
+![alt text](screenshots/image.png)
+ 
+**Apply for a job**
+ 
+![alt text](screenshots/image-1.png)
+ 
+**Applications and status**
+ 
+![alt text](screenshots/image-2.png)
+ 
+**Post a Job**
+ 
+![alt text](screenshots/image-3.png)
+ 
+**Admin**
+ 
+![alt text](screenshots/image-4.png)
